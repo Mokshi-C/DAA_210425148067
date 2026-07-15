@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Interpolation Search Visualizer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+<h1>Interpolation Search Visualizer</h1>
+
+<input type="text" id="array" placeholder="Enter sorted numbers (11,22,33,44,55)">
+<input type="number" id="target" placeholder="Target">
+
+<button onclick="searchElement()">Search</button>
+
+<div id="result"></div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

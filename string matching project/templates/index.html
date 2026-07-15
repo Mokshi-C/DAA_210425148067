@@ -1,0 +1,62 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<div class="container">
+
+<h1 class="title">
+🔍 Pattern Matching Visualizer
+</h1>
+
+<form action="/search" method="POST">
+
+<textarea
+name="text"
+placeholder="Enter Text"
+required></textarea><br><br>
+
+<input
+name="pattern"
+placeholder="Pattern"
+required>
+
+<select name="algo">
+
+<option>Compare</option>
+<option>Naive</option>
+<option>KMP</option>
+<option>Rabin</option>
+
+</select><br><br>
+
+<button>
+Search
+</button>
+
+</form>
+
+{% if results %}
+
+<div class="cards">
+
+{% for name,data in results.items() %}
+
+<div class="card">
+
+<h3>{{name}}</h3>
+
+<p>Matches :
+{{data.matches}}</p>
+
+<p>Comparisons :
+{{data.comparisons}}</p>
+
+<p>Time :
+{{data.time}} ms</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+</div>
