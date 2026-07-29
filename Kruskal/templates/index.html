@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MST Visualizer</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            margin:0;
+            padding:30px;
+        }
+
+        .container{
+            width:700px;
+            margin:auto;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            color:#333;
+        }
+
+        label{
+            font-weight:bold;
+        }
+
+        input, textarea, select{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            margin-bottom:15px;
+            font-size:16px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#007BFF;
+            color:white;
+            border:none;
+            border-radius:5px;
+            font-size:17px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        #output{
+            margin-top:20px;
+            background:#eeeeee;
+            padding:15px;
+            white-space:pre-wrap;
+            border-radius:5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Minimum Spanning Tree</h1>
+
+    <label>Number of Vertices</label>
+    <input type="number" id="vertices" value="7">
+
+    <label>Edges (Format: u v weight)</label>
+
+    <textarea id="edges" rows="10">
+0 1 7
+0 3 5
+1 2 8
+1 3 9
+1 4 7
+2 4 5
+3 4 15
+3 5 6
+4 5 8
+4 6 9
+5 6 11
+    </textarea>
+
+    <label>Select Algorithm</label>
+
+    <select id="algorithm">
+        <option value="kruskal">Kruskal</option>
+        <option value="prim">Prim</option>
+    </select>
+
+    <button onclick="findMST()">Find MST</button>
+
+    <div id="output">
+Output will appear here...
+    </div>
+
+</div>
+
+<script>
+
+async function findMST(){
+
+    const vertices = parseInt(document.getElementById("vertices").value);
+
+    const algorithm = document.getElementById("algorithm").value;
+
+    const edgeText = document.getElementById("edges").value.trim();
+
+    const lines = edgeText.split("\n");
+
+    let edges = [];
+
+    for(let line of lines){
+
+        let parts = line.trim().split(/\s+/);
+
+        edges.push([
+            parseInt(parts[2]),   // weight
+            parseInt(parts[0]),   // u
+            parseInt(parts[1])    // v
+        ]);
+
+    }
+
+    const response = await fetch("/solve",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+
+            vertices:vertices,
+            edges:edges,
+            algorithm:algorithm
+
+        })
+
+    });
+
+    const data = await response.json();
+
+    let text="";
+
+    text+="Selected Algorithm : "+algorithm.toUpperCase()+"\n\n";
+
+    text+="Edges in MST\n\n";
+
+    data.mst.forEach(edge=>{
+
+        text+="("+edge[0]+" - "+edge[1]+")   Weight = "+edge[2]+"\n";
+
+    });
+
+    text+="\n--------------------------\n";
+
+    text+="Total Cost = "+data.cost;
+
+    document.getElementById("output").innerText=text;
+
+}
+
+</script>
+
+</body>
+</html>

@@ -12,7 +12,6 @@ def interpolation(arr, target):
                 return low, comparisons
             return -1, comparisons
 
-        # Formula for calculating position
         position = low + int(
             ((target - arr[low]) * (high - low))
             / (arr[high] - arr[low])

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Dijkstra Algorithm</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+padding:30px;
+}
+
+.container{
+width:700px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:15px;
+}
+
+button{
+padding:10px 20px;
+background:blue;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+table{
+
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+
+}
+
+table,th,td{
+
+border:1px solid black;
+
+}
+
+th,td{
+
+padding:10px;
+text-align:center;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Dijkstra's Algorithm</h2>
+
+<form action="/solve" method="post">
+
+<label>Number of Vertices</label>
+
+<input
+type="number"
+name="vertices"
+required>
+
+<label>Source Vertex</label>
+
+<input
+type="number"
+name="source"
+required>
+
+<label>Edges (u v weight)</label>
+
+<textarea
+name="edges"
+rows="10"
+placeholder="0 1 4&#10;0 2 1&#10;2 1 2&#10;1 3 1"
+required></textarea>
+
+<button type="submit">
+
+Find Shortest Path
+
+</button>
+
+</form>
+
+{% if result %}
+
+<h2>Result</h2>
+
+<table>
+
+<tr>
+
+<th>Vertex</th>
+
+<th>Distance</th>
+
+<th>Path</th>
+
+</tr>
+
+{% for row in result %}
+
+<tr>
+
+<td>{{row.vertex}}</td>
+
+<td>{{row.distance}}</td>
+
+<td>{{row.path}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

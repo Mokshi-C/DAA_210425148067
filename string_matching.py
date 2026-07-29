@@ -73,11 +73,13 @@ def rabin_karp(text, pattern, q=101):
             if t_hash < 0:
                 t_hash += q
     return matches, comparisons
- text = 'AABAACAADAABAABA'
-pattern = 'AABA'
-print(f'Text:    {text}')
-print(f'Pattern: {pattern}')
- 
+
+text = "AABAACAADAABAABA"
+pattern = "AABA"
+
+print(f"Text: {text}")
+print(f"Pattern: {pattern}")
+
 m1, c1 = naive_search(text, pattern)
 m2, c2 = kmp_search(text, pattern)
 m3, c3 = rabin_karp(text, pattern)
