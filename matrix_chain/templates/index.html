@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix Chain Multiplication</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:800px;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    font-size:16px;
+    margin:15px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#3498db;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+button:hover{
+    background:#2980b9;
+}
+
+.result{
+    margin-top:20px;
+    background:#eef6ff;
+    padding:15px;
+    border-left:5px solid #3498db;
+    border-radius:5px;
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+table,th,td{
+    border:1px solid #999;
+}
+
+th{
+    background:#3498db;
+    color:white;
+}
+
+th,td{
+    padding:10px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Matrix Chain Multiplication</h1>
+
+<input type="text" id="dims"
+placeholder="Enter dimensions (Example: 10,30,5,60,10)">
+
+<button onclick="calculate()">Calculate</button>
+
+<div class="result" id="result"></div>
+
+<table id="table"></table>
+
+</div>
+
+<script>
+
+function matrixChainOrder(dims){
+
+let n=dims.length-1;
+
+let m=Array.from({length:n+1},()=>Array(n+1).fill(0));
+let s=Array.from({length:n+1},()=>Array(n+1).fill(0));
+
+for(let l=2;l<=n;l++){
+
+    for(let i=1;i<=n-l+1;i++){
+
+        let j=i+l-1;
+
+        m[i][j]=Infinity;
+
+        for(let k=i;k<j;k++){
+
+            let cost=m[i][k]+m[k+1][j]+dims[i-1]*dims[k]*dims[j];
+
+            if(cost<m[i][j]){
+
+                m[i][j]=cost;
+                s[i][j]=k;
+
+            }
+
+        }
+
+    }
+
+}
+
+return {m,s};
+
+}
+
+function printParens(s,i,j){
+
+if(i==j)
+return "A"+i;
+
+let k=s[i][j];
+
+return "("+
+printParens(s,i,k)
++" × "+
+printParens(s,k+1,j)
++")";
+
+}
+
+function calculate(){
+
+let input=document.getElementById("dims").value;
+
+let dims=input.split(",").map(Number);
+
+if(dims.length<2){
+
+alert("Enter valid dimensions");
+
+return;
+
+}
+
+let obj=matrixChainOrder(dims);
+
+let m=obj.m;
+let s=obj.s;
+
+let n=dims.length-1;
+
+document.getElementById("result").innerHTML=
+
+"<h3>Result</h3>"+
+"<p><b>Minimum Scalar Multiplications:</b> "+m[1][n]+"</p>"+
+"<p><b>Optimal Parenthesization:</b> "+printParens(s,1,n)+"</p>";
+
+let table=document.getElementById("table");
+
+table.innerHTML="";
+
+let header="<tr><th></th>";
+
+for(let i=1;i<=n;i++)
+header+="<th>A"+i+"</th>";
+
+header+="</tr>";
+
+table.innerHTML+=header;
+
+for(let i=1;i<=n;i++){
+
+let row="<tr><th>A"+i+"</th>";
+
+for(let j=1;j<=n;j++){
+
+if(j<i)
+row+="<td>-</td>";
+
+else
+row+="<td>"+m[i][j]+"</td>";
+
+}
+
+row+="</tr>";
+
+table.innerHTML+=row;
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
