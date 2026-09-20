@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N-Queens | Backtracking Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">♛</span>
+      <span>
+        <strong>N-QUEENS</strong>
+        <small>BACKTRACKING LAB</small>
+      </span>
+    </a>
+    <div class="status-pill"><span class="status-dot"></span><span id="statusText">READY TO EXPLORE</span></div>
+  </header>
+
+  <main class="app">
+    <section class="hero">
+      <div class="eyebrow"><span></span> ALGORITHM VISUALIZATION</div>
+      <h1>Every wrong move<br><em>teaches the board.</em></h1>
+      <p>Watch backtracking think in real time. Place queens, detect conflicts, undo decisions, and discover every valid arrangement.</p>
+    </section>
+
+    <section class="workspace">
+      <aside class="panel controls-panel">
+        <div class="panel-label">01 / CONFIGURE</div>
+
+        <label class="field-label" for="size">BOARD SIZE</label>
+        <div class="size-row">
+          <button class="icon-btn" id="minusBtn" aria-label="Decrease board size">−</button>
+          <div class="size-display"><span id="sizeValue">8</span><small>×</small><span id="sizeValue2">8</span></div>
+          <button class="icon-btn" id="plusBtn" aria-label="Increase board size">+</button>
+        </div>
+
+        <div class="range-wrap">
+          <div class="range-head"><span>ANIMATION SPEED</span><strong id="speedLabel">Fast</strong></div>
+          <input id="speed" type="range" min="1" max="5" value="4">
+          <div class="range-scale"><span>Slow</span><span>Fast</span></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <button class="primary-btn" id="solveBtn">
+          <span>RUN BACKTRACKING</span><b>→</b>
+        </button>
+        <button class="secondary-btn" id="pauseBtn" disabled>PAUSE</button>
+        <button class="ghost-btn" id="resetBtn">RESET BOARD</button>
+
+        <div class="tip">
+          <span>✦</span>
+          <p><strong>Try 4–8 first.</strong><br>Higher values produce dramatically larger search trees.</p>
+        </div>
+      </aside>
+
+      <section class="board-panel">
+        <div class="board-head">
+          <div>
+            <div class="panel-label">02 / LIVE BOARD</div>
+            <div class="board-caption" id="actionText">Choose a size and start the algorithm.</div>
+          </div>
+          <div class="iteration" id="iteration">STEP 0000</div>
+        </div>
+
+        <div class="board-shell">
+          <div id="board" class="board" aria-label="N queens board"></div>
+        </div>
+
+        <div class="legend">
+          <span><i class="legend-dot queen"></i> Queen</span>
+          <span><i class="legend-dot checking"></i> Checking</span>
+          <span><i class="legend-dot conflict"></i> Conflict</span>
+          <span><i class="legend-dot safe"></i> Safe</span>
+        </div>
+      </section>
+
+      <aside class="panel stats-panel">
+        <div class="panel-label">03 / TELEMETRY</div>
+
+        <div class="stat-card highlight">
+          <span>VALID SOLUTIONS</span>
+          <strong id="solutionCount">0</strong>
+          <small id="solutionHint">Search not started</small>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span>BACKTRACKS</span>
+            <strong id="backtrackCount">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>STEPS</span>
+            <strong id="stepCount">0</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span>QUEENS PLACED</span>
+          <strong id="placedCount">0 / 8</strong>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-head"><span>SEARCH PROGRESS</span><span id="progressPercent">0%</span></div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+        </div>
+
+        <div class="formula">
+          <span>SAFETY RULE</span>
+          <code>same column → reject<br>|Δrow| = |Δcol| → reject</code>
+        </div>
+      </aside>
+    </section>
+
+    <section class="solutions-section">
+      <div class="section-head">
+        <div>
+          <div class="panel-label">04 / DISCOVERIES</div>
+          <h2>Solutions found</h2>
+        </div>
+        <div class="solution-nav">
+          <button id="prevSolution" class="nav-btn" disabled>←</button>
+          <span id="solutionIndex">0 / 0</span>
+          <button id="nextSolution" class="nav-btn" disabled>→</button>
+        </div>
+      </div>
+      <div id="solutionPreview" class="solution-preview empty">
+        <span>Run the solver to reveal valid arrangements.</span>
+      </div>
+    </section>
+
+    <footer>
+      <span>BACKTRACKING • RECURSION • CONSTRAINT SATISFACTION</span>
+      <span>BUILT FOR LEARNING</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

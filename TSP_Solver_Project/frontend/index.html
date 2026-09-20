@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TSP Solver | Branch & Bound</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-mark">TSP</div>
+            <div>
+                <h1>Route<span>Opt</span></h1>
+                <p>Travelling Salesman Problem Solver</p>
+            </div>
+        </div>
+        <div class="status" id="serverStatus">
+            <span class="status-dot"></span> Checking backend...
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">ALGORITHMS • BRANCH & BOUND</p>
+                <h2>Find the shortest tour<br><span>through every city.</span></h2>
+                <p class="hero-text">
+                    Enter a cost matrix and let the Branch and Bound algorithm
+                    search for the optimal Hamiltonian cycle.
+                </p>
+            </div>
+
+            <div class="algorithm-card">
+                <div class="algo-icon">⌘</div>
+                <div>
+                    <strong>Matrix Reduction</strong>
+                    <small>Branch & Bound</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>1. Configure Cities</h3>
+                    <p>Create the cost matrix for your TSP instance.</p>
+                </div>
+                <div class="city-control">
+                    <label for="cityCount">Cities</label>
+                    <select id="cityCount">
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5" selected>5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                    </select>
+                    <button id="generateBtn" class="secondary-btn">Generate</button>
+                </div>
+            </div>
+
+            <div class="matrix-wrap">
+                <table id="matrixTable"></table>
+            </div>
+
+            <div class="actions">
+                <button id="sampleBtn" class="ghost-btn">Load Sample Matrix</button>
+                <label class="verify-option">
+                    <input type="checkbox" id="verify" checked>
+                    Verify with brute force
+                </label>
+                <button id="solveBtn" class="primary-btn">
+                    <span>⚡</span> Solve TSP
+                </button>
+            </div>
+            <p class="hint">Tip: diagonal values are fixed at 0. Enter positive travel costs between cities.</p>
+        </section>
+
+        <section id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Searching for the optimal tour...</p>
+        </section>
+
+        <section id="errorBox" class="error-box hidden"></section>
+
+        <section id="results" class="results hidden">
+            <div class="section-title">
+                <div>
+                    <p class="eyebrow">COMPUTED RESULT</p>
+                    <h3>Optimal Tour</h3>
+                </div>
+                <span class="verified-badge" id="verifiedBadge">✓ Verified</span>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card highlight">
+                    <span>MINIMUM COST</span>
+                    <strong id="totalCost">—</strong>
+                </div>
+                <div class="stat-card">
+                    <span>EXECUTION TIME</span>
+                    <strong id="executionTime">—</strong>
+                    <small>Branch & Bound</small>
+                </div>
+                <div class="stat-card">
+                    <span>CITIES VISITED</span>
+                    <strong id="citiesVisited">—</strong>
+                    <small>Complete Hamiltonian cycle</small>
+                </div>
+            </div>
+
+            <div class="route-card">
+                <div class="route-heading">
+                    <h4>Optimal Route</h4>
+                    <span id="routeLength"></span>
+                </div>
+                <div id="route" class="route"></div>
+            </div>
+
+            <div class="verification-card" id="verificationCard">
+                <div class="route-heading">
+                    <div>
+                        <h4>Path Verification</h4>
+                        <p>Individual edge costs in the selected tour.</p>
+                    </div>
+                    <strong id="verificationCost"></strong>
+                </div>
+                <div id="pathDetails"></div>
+            </div>
+        </section>
+
+        <section class="info-grid">
+            <div class="info-card">
+                <span class="info-number">01</span>
+                <h3>Matrix Reduction</h3>
+                <p>Rows and columns are reduced to calculate a lower bound for each search state.</p>
+            </div>
+            <div class="info-card">
+                <span class="info-number">02</span>
+                <h3>Branch</h3>
+                <p>Possible next-city choices create branches in the state-space tree.</p>
+            </div>
+            <div class="info-card">
+                <span class="info-number">03</span>
+                <h3>Bound</h3>
+                <p>States whose lower bound cannot beat the current solution are pruned.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>TSP Solver • Branch and Bound • DAA Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

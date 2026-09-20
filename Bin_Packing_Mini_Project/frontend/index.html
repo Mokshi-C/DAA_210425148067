@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bin Packing Algorithms</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div>
+            <h1>Bin Packing Algorithms</h1>
+            <p>First Fit, First Fit Decreasing and Best Fit Decreasing</p>
+        </div>
+        <div id="serverStatus" class="status">Checking server...</div>
+    </div>
+</header>
+
+<main>
+    <section class="intro">
+        <h2>Bin Packing Problem</h2>
+        <p>
+            Given a set of items and a fixed bin capacity, place all items
+            into bins while using as few bins as possible.
+        </p>
+    </section>
+
+    <section class="input-section">
+        <h2>Input</h2>
+
+        <div class="form-row">
+            <div class="field capacity-field">
+                <label for="capacity">Bin Capacity</label>
+                <input id="capacity" type="number" value="1" min="0.01" step="0.1">
+            </div>
+
+            <div class="field items-field">
+                <label for="items">Item Sizes</label>
+                <input
+                    id="items"
+                    type="text"
+                    value="0.5, 0.7, 0.3, 0.9, 0.2, 0.6, 0.8, 0.4, 0.1, 0.5"
+                    placeholder="Example: 0.5, 0.7, 0.3"
+                >
+                <small>Enter values separated by commas.</small>
+            </div>
+        </div>
+
+        <div class="button-row">
+            <button id="sampleButton" class="secondary">Load Sample</button>
+            <button id="solveButton" class="primary">Run Algorithms</button>
+        </div>
+
+        <div id="error" class="error hidden"></div>
+    </section>
+
+    <section id="summary" class="hidden">
+        <h2>Input Summary</h2>
+
+        <div class="summary-grid">
+            <div class="summary-box">
+                <span>Number of Items</span>
+                <strong id="itemCount">-</strong>
+            </div>
+            <div class="summary-box">
+                <span>Total Size</span>
+                <strong id="totalSize">-</strong>
+            </div>
+            <div class="summary-box">
+                <span>Lower Bound</span>
+                <strong id="lowerBound">-</strong>
+            </div>
+            <div class="summary-box">
+                <span>Capacity</span>
+                <strong id="capacityResult">-</strong>
+            </div>
+        </div>
+    </section>
+
+    <section id="results" class="hidden">
+        <div class="results-heading">
+            <div>
+                <h2>Results</h2>
+                <p>Number of bins used by each heuristic.</p>
+            </div>
+        </div>
+
+        <div class="algorithm-grid">
+            <article class="algorithm-card">
+                <div class="card-heading">
+                    <h3>First Fit</h3>
+                    <span class="tag">FF</span>
+                </div>
+                <div class="bin-count" id="ffCount">-</div>
+                <p class="description">
+                    Places each item in the first bin with enough remaining space.
+                </p>
+                <div id="ffBins" class="bins"></div>
+            </article>
+
+            <article class="algorithm-card">
+                <div class="card-heading">
+                    <h3>First Fit Decreasing</h3>
+                    <span class="tag">FFD</span>
+                </div>
+                <div class="bin-count" id="ffdCount">-</div>
+                <p class="description">
+                    Sorts items from largest to smallest, then applies First Fit.
+                </p>
+                <div id="ffdBins" class="bins"></div>
+            </article>
+
+            <article class="algorithm-card">
+                <div class="card-heading">
+                    <h3>Best Fit Decreasing</h3>
+                    <span class="tag">BFD</span>
+                </div>
+                <div class="bin-count" id="bfdCount">-</div>
+                <p class="description">
+                    Sorts items decreasingly and chooses the bin leaving the least space.
+                </p>
+                <div id="bfdBins" class="bins"></div>
+            </article>
+        </div>
+    </section>
+
+    <section id="comparison" class="hidden">
+        <h2>Comparison</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Algorithm</th>
+                    <th>Bins Used</th>
+                    <th>Lower Bound</th>
+                    <th>Extra Bins</th>
+                </tr>
+            </thead>
+            <tbody id="comparisonBody"></tbody>
+        </table>
+    </section>
+
+    <section class="theory">
+        <h2>How the Algorithms Work</h2>
+
+        <div class="theory-grid">
+            <div>
+                <h3>First Fit</h3>
+                <p>
+                    Consider bins in their existing order. Put the current item
+                    into the first bin where it fits. If none fits, create a new bin.
+                </p>
+            </div>
+
+            <div>
+                <h3>First Fit Decreasing</h3>
+                <p>
+                    Sort all items in decreasing order and then use the First Fit
+                    strategy.
+                </p>
+            </div>
+
+            <div>
+                <h3>Best Fit Decreasing</h3>
+                <p>
+                    Sort all items in decreasing order. Among bins where the item
+                    fits, choose the one with the smallest remaining space.
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>Bin Packing Mini Project • Design and Analysis of Algorithms</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

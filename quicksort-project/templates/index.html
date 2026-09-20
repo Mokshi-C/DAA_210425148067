@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quicksort: Deterministic vs Randomized</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Deterministic vs Randomized Quicksort</h1>
+    <p class="subtitle">Compare comparison counts and runtime across input types.</p>
+
+    <div class="controls">
+      <label for="nInput">Array size (N):</label>
+      <input type="number" id="nInput" value="2000" min="10" max="20000">
+      <button id="runBtn">Run Test</button>
+    </div>
+
+    <div id="status"></div>
+
+    <table id="resultsTable">
+      <thead>
+        <tr>
+          <th>Input Type</th>
+          <th>DQS Comparisons</th>
+          <th>DQS Time (ms)</th>
+          <th>RQS Comparisons</th>
+          <th>RQS Time (ms)</th>
+        </tr>
+      </thead>
+      <tbody id="resultsBody"></tbody>
+    </table>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

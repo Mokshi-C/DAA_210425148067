@@ -5,16 +5,23 @@
 🔍 Pattern Matching Visualizer
 </h1>
 
+{% if error %}
+<div class="error" style="color: red; background: #ffebee; border: 1px solid #ffcdd2; padding: 10px; border-radius: 5px; margin-bottom: 15px; font-weight: bold;">
+    {{ error }}
+</div>
+{% endif %}
+
 <form action="/search" method="POST">
 
 <textarea
 name="text"
 placeholder="Enter Text"
-required></textarea><br><br>
+required>{{ text if text is not none else '' }}</textarea><br><br>
 
 <input
 name="pattern"
 placeholder="Pattern"
+value="{{ pattern if pattern is not none else '' }}"
 required>
 
 <select name="algo">

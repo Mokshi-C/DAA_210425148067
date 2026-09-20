@@ -10,25 +10,37 @@ def home():
 
 @app.route("/solve", methods=["POST"])
 def solve():
+    array_input = request.form.get("array", "").strip()
+    if not array_input:
+        return render_template("index.html", error="Please enter array elements.")
 
-    arr = list(map(int, request.form["array"].split()))
+    try:
+        arr = list(map(int, array_input.split()))
+        if not arr:
+            return render_template("index.html", error="Array cannot be empty.")
+    except ValueError:
+        return render_template("index.html", error="Please enter valid integers only (separated by spaces).", raw_array=array_input)
 
-    import minmax
-    minmax.comparison_count = 0
+    try:
+        import minmax
+        minmax.comparison_count = 0
 
-    mn, mx = min_max_dc(arr, 0, len(arr)-1)
-    dc = minmax.comparison_count
+        mn, mx = min_max_dc(arr, 0, len(arr)-1)
+        dc = minmax.comparison_count
 
-    _, _, naive = min_max_naive(arr)
+        _, _, naive = min_max_naive(arr)
 
-    return render_template(
-        "index.html",
-        arr=arr,
-        minimum=mn,
-        maximum=mx,
-        dc=dc,
-        naive=naive
-    )
+        return render_template(
+            "index.html",
+            arr=arr,
+            minimum=mn,
+            maximum=mx,
+            dc=dc,
+            naive=naive,
+            raw_array=array_input
+        )
+    except Exception as e:
+        return render_template("index.html", error=f"An unexpected error occurred: {str(e)}", raw_array=array_input)
 
 
 if __name__ == "__main__":

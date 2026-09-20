@@ -66,6 +66,12 @@ text-align:center;
 
 <h2>Dijkstra's Algorithm</h2>
 
+{% if error %}
+<div class="error" style="color: red; background: #ffebee; border: 1px solid #ffcdd2; padding: 10px; border-radius: 5px; margin-bottom: 15px; font-weight: bold;">
+    {{ error }}
+</div>
+{% endif %}
+
 <form action="/solve" method="post">
 
 <label>Number of Vertices</label>
@@ -73,6 +79,7 @@ text-align:center;
 <input
 type="number"
 name="vertices"
+value="{{ vertices if vertices is not none else '' }}"
 required>
 
 <label>Source Vertex</label>
@@ -80,6 +87,7 @@ required>
 <input
 type="number"
 name="source"
+value="{{ source if source is not none else '' }}"
 required>
 
 <label>Edges (u v weight)</label>
@@ -88,7 +96,7 @@ required>
 name="edges"
 rows="10"
 placeholder="0 1 4&#10;0 2 1&#10;2 1 2&#10;1 3 1"
-required></textarea>
+required>{{ edges if edges is not none else '' }}</textarea>
 
 <button type="submit">
 

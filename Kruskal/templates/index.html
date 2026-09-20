@@ -112,60 +112,60 @@ async function findMST(){
     const algorithm = document.getElementById("algorithm").value;
 
     const edgeText = document.getElementById("edges").value.trim();
-
     const lines = edgeText.split("\n");
-
     let edges = [];
+    const outputDiv = document.getElementById("output");
 
     for(let line of lines){
-
-        let parts = line.trim().split(/\s+/);
-
-        edges.push([
-            parseInt(parts[2]),   // weight
-            parseInt(parts[0]),   // u
-            parseInt(parts[1])    // v
-        ]);
-
+        let trimmed = line.trim();
+        if (!trimmed) continue;
+        let parts = trimmed.split(/\s+/);
+        if (parts.length < 3) {
+            outputDiv.innerHTML = `<span style="color: red; font-weight: bold;">Error: Each edge line must contain: u v weight. Line: "${trimmed}"</span>`;
+            return;
+        }
+        let u = parseInt(parts[0]);
+        let v = parseInt(parts[1]);
+        let w = parseInt(parts[2]);
+        if (isNaN(u) || isNaN(v) || isNaN(w)) {
+            outputDiv.innerHTML = `<span style="color: red; font-weight: bold;">Error: Edge values must be numeric. Line: "${trimmed}"</span>`;
+            return;
+        }
+        edges.push([w, u, v]);
     }
 
-    const response = await fetch("/solve",{
+    try {
+        const response = await fetch("/solve",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                vertices:vertices,
+                edges:edges,
+                algorithm:algorithm
+            })
+        });
 
-        method:"POST",
+        const data = await response.json();
 
-        headers:{
-            "Content-Type":"application/json"
-        },
+        if (!response.ok) {
+            outputDiv.innerHTML = `<span style="color: red; font-weight: bold;">Error: ${data.error || 'Server error occurred'}</span>`;
+            return;
+        }
 
-        body:JSON.stringify({
-
-            vertices:vertices,
-            edges:edges,
-            algorithm:algorithm
-
-        })
-
-    });
-
-    const data = await response.json();
-
-    let text="";
-
-    text+="Selected Algorithm : "+algorithm.toUpperCase()+"\n\n";
-
-    text+="Edges in MST\n\n";
-
-    data.mst.forEach(edge=>{
-
-        text+="("+edge[0]+" - "+edge[1]+")   Weight = "+edge[2]+"\n";
-
-    });
-
-    text+="\n--------------------------\n";
-
-    text+="Total Cost = "+data.cost;
-
-    document.getElementById("output").innerText=text;
+        let text="";
+        text+="Selected Algorithm : "+algorithm.toUpperCase()+"\n\n";
+        text+="Edges in MST\n\n";
+        data.mst.forEach(edge=>{
+            text+="("+edge[0]+" - "+edge[1]+")   Weight = "+edge[2]+"\n";
+        });
+        text+="\n--------------------------\n";
+        text+="Total Cost = "+data.cost;
+        outputDiv.innerText=text;
+    } catch (e) {
+        outputDiv.innerHTML = `<span style="color: red; font-weight: bold;">Error: Failed to connect to server.</span>`;
+    }
 
 }
 

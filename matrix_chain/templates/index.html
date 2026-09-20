@@ -159,66 +159,78 @@ printParens(s,k+1,j)
 
 }
 
-function calculate(){
+async function calculate(){
+    let input = document.getElementById("dims").value.trim();
+    let resultDiv = document.getElementById("result");
+    let table = document.getElementById("table");
+    
+    table.innerHTML = "";
+    resultDiv.innerHTML = "";
 
-let input=document.getElementById("dims").value;
+    if(!input) {
+        resultDiv.innerHTML = `<p style="color: red; font-weight: bold;">Please enter dimensions.</p>`;
+        return;
+    }
 
-let dims=input.split(",").map(Number);
+    // Remove brackets/parentheses
+input = input.replace(/[()[\]]/g, "");
 
-if(dims.length<2){
+let dims = input
+    .split(",")
+    .map(x => x.trim())
+    .filter(x => x !== "")
+    .map(Number);
 
-alert("Enter valid dimensions");
-
-return;
-
+if(dims.some(isNaN)){
+    resultDiv.innerHTML = `<p style="color: red; font-weight: bold;">Error: All dimensions must be valid numbers.</p>`;
+    return;
 }
 
-let obj=matrixChainOrder(dims);
+    if(dims.length < 2){
+        resultDiv.innerHTML = `<p style="color: red; font-weight: bold;">Error: Please enter at least 2 dimensions.</p>`;
+        return;
+    }
 
-let m=obj.m;
-let s=obj.s;
+    try {
+        const response = await fetch("/calculate", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ dimensions: dims })
+        });
 
-let n=dims.length-1;
+        const data = await response.json();
 
-document.getElementById("result").innerHTML=
+        if (!response.ok) {
+            resultDiv.innerHTML = `<p style="color: red; font-weight: bold;">Error: ${data.error || 'Failed to calculate'}</p>`;
+            return;
+        }
 
-"<h3>Result</h3>"+
-"<p><b>Minimum Scalar Multiplications:</b> "+m[1][n]+"</p>"+
-"<p><b>Optimal Parenthesization:</b> "+printParens(s,1,n)+"</p>";
+        resultDiv.innerHTML = 
+            "<h3>Result</h3>"+
+            "<p><b>Minimum Scalar Multiplications:</b> "+data.minimum_cost+"</p>"+
+            "<p><b>Optimal Parenthesization:</b> "+data.parenthesization+"</p>";
 
-let table=document.getElementById("table");
+        let n = dims.length - 1;
+        let header = "<tr><th></th>";
+        for(let i=1; i<=n; i++) {
+            header += "<th>A" + i + "</th>";
+        }
+        header += "</tr>";
+        table.innerHTML = header;
 
-table.innerHTML="";
-
-let header="<tr><th></th>";
-
-for(let i=1;i<=n;i++)
-header+="<th>A"+i+"</th>";
-
-header+="</tr>";
-
-table.innerHTML+=header;
-
-for(let i=1;i<=n;i++){
-
-let row="<tr><th>A"+i+"</th>";
-
-for(let j=1;j<=n;j++){
-
-if(j<i)
-row+="<td>-</td>";
-
-else
-row+="<td>"+m[i][j]+"</td>";
-
-}
-
-row+="</tr>";
-
-table.innerHTML+=row;
-
-}
-
+        for(let i=1; i<=n; i++){
+            let row = "<tr><th>A" + i + "</th>";
+            for(let j=1; j<=n; j++){
+                row += "<td>" + data.table[i-1][j-1] + "</td>";
+            }
+            row += "</tr>";
+            table.innerHTML += row;
+        }
+    } catch (e) {
+        resultDiv.innerHTML = `<p style="color: red; font-weight: bold;">Error: Failed to connect to backend server.</p>`;
+    }
 }
 
 </script>

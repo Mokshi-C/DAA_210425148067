@@ -39,30 +39,45 @@ def home():
 
 @app.route('/calculate', methods=['POST'])
 def calculate():
+    try:
+        data = request.get_json()
+        if not data or 'dimensions' not in data:
+            return jsonify({"error": "Invalid input format. Expected JSON containing 'dimensions'."}), 400
+        
+        dims_input = data['dimensions']
+        if not isinstance(dims_input, list) or len(dims_input) < 2:
+            return jsonify({"error": "Please provide a list of at least 2 dimensions."}), 400
+        
+        dims = []
+        for d in dims_input:
+            try:
+                val = int(d)
+                if val <= 0:
+                    return jsonify({"error": "Dimensions must be positive integers."}), 400
+                dims.append(val)
+            except (ValueError, TypeError):
+                return jsonify({"error": "Dimensions must be valid integers."}), 400
 
-    data = request.json
-    dims = data['dimensions']
+        m, s = matrix_chain_order(dims)
+        n = len(dims) - 1
 
-    m, s = matrix_chain_order(dims)
+        table = []
+        for i in range(1, n+1):
+            row = []
+            for j in range(1, n+1):
+                if j < i:
+                    row.append("-")
+                else:
+                    row.append(m[i][j])
+            table.append(row)
 
-    n = len(dims)-1
-
-    table = []
-
-    for i in range(1, n+1):
-        row = []
-        for j in range(1, n+1):
-            if j < i:
-                row.append("-")
-            else:
-                row.append(m[i][j])
-        table.append(row)
-
-    return jsonify({
-        "minimum_cost": m[1][n],
-        "parenthesization": print_optimal_parens(s,1,n),
-        "table": table
-    })
+        return jsonify({
+            "minimum_cost": m[1][n],
+            "parenthesization": print_optimal_parens(s, 1, n),
+            "table": table
+        })
+    except Exception as e:
+        return jsonify({"error": f"An error occurred: {str(e)}"}), 500
 
 if __name__ == "__main__":
     app.run(debug=True)

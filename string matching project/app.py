@@ -113,40 +113,40 @@ def home():
 
 @app.route("/search",methods=["POST"])
 def search():
+    text = request.form.get("text", "").strip()
+    pattern = request.form.get("pattern", "").strip()
+    algo = request.form.get("algo", "").strip()
 
-    text=request.form["text"]
-    pattern=request.form["pattern"]
-    algo=request.form["algo"]
+    if not text or not pattern:
+        return render_template("index.html", error="Both text and pattern are required fields.", text=text, pattern=pattern)
 
-    results={}
+    results = {}
 
-    def run(name,func):
+    def run(name, func):
+        try:
+            start = time.perf_counter()
+            matches, comparisons = func(text, pattern)
+            end = time.perf_counter()
+            results[name] = {
+                "matches": matches,
+                "comparisons": comparisons,
+                "time": round((end-start)*1000, 4)
+            }
+        except Exception as e:
+            results[name] = {
+                "error": str(e)
+            }
 
-        start=time.perf_counter()
-
-        matches,comparisons=func(text,pattern)
-
-        end=time.perf_counter()
-
-        results[name]={
-            "matches":matches,
-            "comparisons":comparisons,
-            "time":round((end-start)*1000,4)
-        }
-
-    if algo=="Naive":
-        run("Naive",naive_search)
-
-    elif algo=="KMP":
-        run("KMP",kmp_search)
-
-    elif algo=="Rabin":
-        run("Rabin Karp",rabin_karp)
-
+    if algo == "Naive":
+        run("Naive", naive_search)
+    elif algo == "KMP":
+        run("KMP", kmp_search)
+    elif algo == "Rabin":
+        run("Rabin Karp", rabin_karp)
     else:
-        run("Naive",naive_search)
-        run("KMP",kmp_search)
-        run("Rabin Karp",rabin_karp)
+        run("Naive", naive_search)
+        run("KMP", kmp_search)
+        run("Rabin Karp", rabin_karp)
 
     return render_template(
         "index.html",
